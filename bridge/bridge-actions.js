@@ -19,6 +19,15 @@ class BridgeActions {
       }),
     });
     actions.register({
+      name: "get_compliance_policies",
+      description: "Public read of HKMA 7.75-7.85 LERS band thresholds, dual-control limits, and compliance policy notes.",
+      effect: "read",
+      availability: "bridge",
+      callerOrigins: BridgeActions.CALLERS,
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      execute: async () => ({ ok: true, ...RegGuardData.POLICIES }),
+    });
+    actions.register({
       name: "search_counterparties",
       description: "Public read search over HK RegGuard counterparty LEI records.",
       effect: "read",

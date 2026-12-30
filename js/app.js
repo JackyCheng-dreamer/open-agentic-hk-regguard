@@ -44,6 +44,7 @@ export class RegGuardApp {
         ev.preventDefault();
         const res = RegGuardData.verify(document.getElementById("v-code").value);
         const out = document.getElementById("verify-out");
+        out.classList.toggle("error", !res.ok || !res.settlementAllowed);
         out.textContent = res.ok
           ? `${res.counterparty.id} (${res.counterparty.name}): ${res.counterparty.tier} — settlementAllowed=${res.settlementAllowed}`
           : res.reason;

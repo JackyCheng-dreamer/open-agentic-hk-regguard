@@ -7,6 +7,8 @@ header { max-width:1180px; margin:0 auto; padding:20px 24px; display:flex; justi
 nav { display:flex; gap:16px; flex-wrap:wrap; }
 nav a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; }
 nav a:hover { color:var(--accent); }
+a { color:var(--accent); }
+a:hover { opacity:.88; }
 main { max-width:1180px; margin:0 auto; padding:24px; }
 .intro { padding:18px 0 24px; }
 .eyebrow { color:var(--accent); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin:0 0 8px; }
@@ -28,6 +30,7 @@ button.sec { background:#1e293b; border:1px solid #334155; }
 .results { list-style:none; padding:0; margin:12px 0 0; display:flex; flex-direction:column; gap:8px; }
 .results li { background:#08101f; border:1px solid var(--line); padding:10px 12px; border-radius:10px; font-size:13px; }
 .quote { background:#091529; border:1px solid rgba(34,211,238,.35); padding:12px; border-radius:10px; margin:10px 0; font-size:13px; }
+.quote.error, .confirmation.error { background:#230c10; border-color:var(--red); color:#fecaca; }
 .confirmation { background:#08201a; border:1px solid rgba(16,185,129,.45); padding:12px; border-radius:10px; margin-top:10px; font-size:13px; }
 .assistant { margin-top:26px; background:rgba(15,23,42,.95); border:1px solid rgba(34,211,238,.35); border-radius:16px; padding:20px; }
 .assistant-settings summary { cursor:pointer; color:var(--accent); font-weight:700; font-size:13px; margin:8px 0; }
@@ -38,4 +41,6 @@ dialog.site-dialog { background:#0f172a; color:#f8fafc; border:1px solid #334155
 dialog.site-dialog::backdrop { background:rgba(0,0,0,.65); }
 .dlg-btns { display:flex; gap:10px; margin-top:14px; justify-content:flex-end; }
 /* Light readability override for official ns runtime chat pane */
-#agent-app { background:#f8fafc; color:#0f172a; border-radius:12px; padding:12px; margin-top:10px; }
+#agent-app { background:#f8fafc; color:#0f172a; border-radius:12px; padding:12px; margin-top:10px; --ns-muted:#475569; }
+#agent-app input, #agent-app select, #agent-app textarea { background:#ffffff; color:#0f172a; border-color:#cbd5e1; width:auto; }
+#agent-app .assistant-settings summary { color:#0e7490; }

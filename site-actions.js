@@ -24,6 +24,15 @@ class SiteActions {
       execute: async () => ({ ok: true, ...RegGuardData.POLICIES }),
     });
     actions.register({
+      name: "get_compliance_policies",
+      description: "Public read of HKMA 7.75-7.85 LERS band thresholds, dual-control limits, and compliance policy notes.",
+      effect: "read",
+      availability: "bridge",
+      callerOrigins: BridgeActions.CALLERS,
+      inputSchema: { type: "object", properties: {}, additionalProperties: false },
+      execute: async () => ({ ok: true, ...RegGuardData.POLICIES }),
+    });
+    actions.register({
       name: "search_counterparties",
       description: "Search Hong Kong and APAC counterparties by jurisdiction, risk tier, or query text.",
       effect: "read",

@@ -71,7 +71,10 @@ export class RegGuardData {
 
   static verify(code) {
     const norm = String(code || "").trim().toUpperCase();
-    const match = RegGuardData.COUNTERPARTIES.find(c => c.id === norm || c.lei === norm);
+    if (!norm || norm === "UNVERIFIED") {
+      return { ok: false, reason: `No valid counterparty record found for code "${norm}". Valid demo IDs include HK-LEI-001, HK-LEI-002, SG-LEI-003, OFF-UNV-909.` };
+    }
+    const match = RegGuardData.COUNTERPARTIES.find(c => c.id === norm || (c.lei !== "UNVERIFIED" && c.lei === norm));
     if (!match) {
       return { ok: false, reason: `No counterparty record found for code "${norm}". Valid demo IDs include HK-LEI-001, HK-LEI-002, SG-LEI-003, OFF-UNV-909.` };
     }
