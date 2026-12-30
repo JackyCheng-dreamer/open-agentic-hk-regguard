@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "hk_regguard",
+      "front_man": "regguard_assistant",
+      "aliases": [
+        "hk_regguard",
+        "regguard_assistant"
+      ],
+      "url": "hk_regguard"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

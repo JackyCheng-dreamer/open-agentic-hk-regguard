@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Open Agentic HK RegGuard — Public counterparty LEI, FPS & corridor compliance registry for cross-origin AI agent meshes.">
+    <title>Open Agentic HK RegGuard · Compliance Registry</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">HK <span>RegGuard</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#registry">Registry</a>
+        <a href="#verify">Verify ID</a>
+        <a href="policies.html">Policies</a>
+        <a href="#assistant">Ask Assistant</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">Open Agentic Web MVP 0.3 · Partner Registry Node</p>
+        <h1>Hong Kong Counterparty LEI &amp; Compliance Registry.</h1>
+        <p>Public verification registry consumed directly by human treasury teams and cross-origin partner AI agents via our Action Bridge.</p>
+        <p class="note">Demo site: synthetic Hong Kong &amp; APAC counterparty records stored client-side. No real personal or banking data.</p>
+      </section>
+
+      <div class="two">
+        <section id="registry" class="panel">
+          <h2>Search Counterparties</h2>
+          <form id="search-form" novalidate>
+            <div class="field-row">
+              <div class="field"><label for="f-jur">Jurisdiction</label><select id="f-jur"><option value="">All</option><option>HK</option><option>SG</option><option>UNKNOWN</option></select></div>
+              <div class="field"><label for="f-tier">Risk Tier</label><select id="f-tier"><option value="">All</option><option>VERIFIED_LOW_RISK</option><option>ENHANCED_DUE_DILIGENCE</option><option>BLOCKED_HIGH_RISK</option></select></div>
+            </div>
+            <div class="field"><label for="f-q">Name, ID or LEI</label><input id="f-q" placeholder="HK-LEI-001 or Harbour"></div>
+            <button type="submit">Search Registry</button>
+          </form>
+          <ul id="cp-results" class="results"></ul>
+        </section>
+
+        <section id="verify" class="panel">
+          <h2>Verify Counterparty Code</h2>
+          <form id="verify-form" novalidate>
+            <div class="field"><label for="v-code">Counterparty ID or LEI</label><input id="v-code" value="HK-LEI-001" required></div>
+            <button type="submit">Verify Settlement Eligibility</button>
+          </form>
+          <div id="verify-out" class="quote">Enter an ID such as HK-LEI-001, SG-LEI-003, or OFF-UNV-909.</div>
+          <p class="note">Linked Partner Portal: <a href="https://jackycheng-dreamer.github.io/open-agentic-hk-finmesh/">Open Agentic HK FinMesh</a></p>
+        </section>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask HK RegGuard</h2>
+        <p>Ask the assistant to search verified vendors, read HKMA compliance caps, or screen any counterparty ID.</p>
+        <p id="assistant-status" role="status">Connecting the assistant…</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Open Agentic HK RegGuard · Apache-2.0 · <a href="policies.html">Compliance Policies</a> · <a href="https://github.com/JackyCheng-dreamer/open-agentic-hk-regguard">GitHub Repository</a></footer>
+  </body>
+</html>

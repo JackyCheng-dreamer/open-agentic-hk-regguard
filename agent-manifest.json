@@ -1,0 +1,80 @@
+{
+  "brand": "HK RegGuard Compliance Assistant",
+  "networks": [
+    {
+      "name": "hk_regguard",
+      "front_man": "regguard_assistant",
+      "hocon": "./hk_regguard.network.json",
+      "description": "Search HK counterparty LEI records, check compliance policies, and verify settlement eligibility.",
+      "tags": [
+        "agentified-website",
+        "fintech",
+        "compliance"
+      ],
+      "sample_queries": [
+        "Verify counterparty HK-LEI-001 and tell me its max single HKD cap.",
+        "List all Hong Kong counterparties with VERIFIED_LOW_RISK tier.",
+        "Is OFF-UNV-909 allowed to receive settlements?",
+        "Can you execute a bank wire transfer directly?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Read-only registry node. Does not initiate outbound calls to partner networks."
+  },
+  "theme": {
+    "primary": "#0891b2"
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "hk_regguard",
+    "front_man": "regguard_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "hk_regguard",
+        "front_man": "regguard_assistant",
+        "aliases": [
+          "hk_regguard",
+          "regguard_assistant"
+        ],
+        "url": "hk_regguard"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_regguard_state",
+      "get_compliance_policies",
+      "search_counterparties",
+      "verify_counterparty_code"
+    ]
+  }
+}
