@@ -30,4 +30,6 @@ export class AssistantMount {
   }
 }
 
-AssistantMount.start();
+if (typeof window !== "undefined") {
+  await AssistantMount.start();
+}
